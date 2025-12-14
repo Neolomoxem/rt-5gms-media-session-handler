@@ -10,6 +10,7 @@ import com.fivegmag.a5gmscommonlibrary.helpers.SessionHandlerMessageTypes
 import com.fivegmag.a5gmscommonlibrary.helpers.Utils
 import com.fivegmag.a5gmscommonlibrary.models.ServiceListEntry
 import com.fivegmag.a5gmscommonlibrary.session.PlaybackRequest
+import com.fivegmag.a5gmsmediasessionhandler.controller.CmcdController
 import com.fivegmag.a5gmsmediasessionhandler.controller.ConsumptionReportingController
 import com.fivegmag.a5gmsmediasessionhandler.controller.QoeMetricsReportingController
 import com.fivegmag.a5gmsmediasessionhandler.controller.ServiceAccessInformationController
@@ -50,6 +51,7 @@ class IncomingMessageHandler(
             QoeMetricsReportingController
     private lateinit var serviceAccessInformationController: ServiceAccessInformationController
     private lateinit var sessionController: SessionController
+    private lateinit var cmcdController: CmcdController
     private val incomingMessenger = Messenger(IncomingHandler())
 
     inner class IncomingHandler(
@@ -173,13 +175,15 @@ class IncomingMessageHandler(
                     )
                 val qoeMetricsRequests =
                     qoeMetricsReportingController.getQoeMetricsRequests(serviceAccessInformation)
+                val cmcdRequest = cmcdController.getCmcdRequest(serviceAccessInformation)
                 val mediaStreamingSessionIdentifier = utils.generateUuidToHexBinary()
                 val playbackRequest =
                     PlaybackRequest(
                         finalEntryPoints,
                         consumptionRequest,
                         qoeMetricsRequests,
-                        mediaStreamingSessionIdentifier
+                        mediaStreamingSessionIdentifier,
+                        cmcdRequest
                     )
                 val responseBundle = Bundle()
                 responseBundle.putParcelable("playbackRequest", playbackRequest)
@@ -233,6 +237,7 @@ class IncomingMessageHandler(
             SessionController(
                 clientsSessionData
             )
+        cmcdController = CmcdController()
         serviceAccessInformationController =
             ServiceAccessInformationController(clientsSessionData, retrofitBuilder)
         serviceAccessInformationController.initialize(configurationProperties)
