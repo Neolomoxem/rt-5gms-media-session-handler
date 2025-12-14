@@ -6,20 +6,16 @@ plugins {
 
 android {
     namespace 'com.fivegmag.a5gmsmediasessionhandler'
-    compileSdk 34
+    compileSdk 33
 
     defaultConfig {
         applicationId "com.fivegmag.a5gmsmediasessionhandler"
         minSdk 29
-        targetSdk 34
+        targetSdk 33
         versionCode 1
-        versionName "1.2.1"
+        versionName "1.2.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    buildFeatures {
-        buildConfig = true
     }
 
     buildTypes {
@@ -52,7 +48,7 @@ dependencies {
     implementation 'org.greenrobot:eventbus:3.3.1'
 
     // 5GMAG
-    implementation 'com.fivegmag:a5gmscommonlibrary:1.2.1'
+    implementation 'com.fivegmag:a5gmscommonlibrary:1.2.0'
 
     // Retrofit
     def retrofit_version = "2.9.0"
